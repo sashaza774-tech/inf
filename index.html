@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный рабочий лист: Кибербезопасность и киберустойчивость (11 класс, РБ)</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #3b82f6;
+    --accent: #0f766e;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --success-bg: #dcfce7;
+    --success-border: #16a34a;
+    --error-bg: #fee2e2;
+    --error-border: #dc2626;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    margin: 0;
+    padding: 20px 12px 60px;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 28px 32px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.15);
+  }
+
+  header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    line-height: 1.25;
+  }
+
+  header p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 15px;
+  }
+
+  .student-bar {
+    background: var(--card);
+    padding: 18px 24px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 650px) {
+    .student-bar { grid-template-columns: 1fr; }
+  }
+
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .field input, select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .field input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    gap: 10px;
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0;
+  }
+
+  .points-badge {
+    background: #e0e7ff;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  .fill-sentence {
+    font-size: 16px;
+    margin-bottom: 14px;
+    line-height: 2;
+  }
+
+  .inline-select {
+    display: inline-block;
+    width: auto;
+    min-width: 190px;
+    padding: 4px 10px;
+    font-weight: 600;
+    color: var(--primary);
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    margin: 0 4px;
+  }
+
+  /* Block 2 Sorting */
+  .sort-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 650px) {
+    .sort-item { flex-direction: column; align-items: stretch; }
+  }
+
+  .sort-item span {
+    font-size: 15px;
+    flex: 1;
+  }
+
+  .sort-item select {
+    width: 240px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 650px) {
+    .sort-item select { width: 100%; }
+  }
+
+  /* Block 3 Cases */
+  .case-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--primary-light);
+    padding: 16px 18px;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 18px;
+  }
+
+  .case-box h4 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #0f172a;
+  }
+
+  .case-box p {
+    margin: 0 0 12px;
+    font-size: 14.5px;
+  }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 650px) {
+    .case-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Block 4 Math */
+  .math-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    font-size: 15px;
+  }
+
+  .math-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 650px) {
+    .math-row { grid-template-columns: 1fr; }
+  }
+
+  .hint-btn {
+    background: none;
+    border: 1px dashed var(--primary-light);
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .hint-box {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #854d0e;
+  }
+
+  /* Block 5 Checklist */
+  .check-list label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-size: 15px;
+  }
+
+  .check-list label:hover {
+    background: #f8fafc;
+  }
+
+  .check-list input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+    min-height: 70px;
+  }
+
+  /* Validation states */
+  .correct {
+    background-color: var(--success-bg) !important;
+    border-color: var(--success-border) !important;
+    color: #14532d !important;
+  }
+
+  .incorrect {
+    background-color: var(--error-bg) !important;
+    border-color: var(--error-border) !important;
+    color: #7f1d1d !important;
+  }
+
+  .feedback-text {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 6px;
+    display: none;
+  }
+
+  /* Actions & Results */
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .btn {
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    flex: 2;
+    min-width: 220px;
+  }
+
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+    flex: 1;
+    min-width: 150px;
+  }
+
+  .btn-print {
+    background: var(--accent);
+    color: #fff;
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .result-panel {
+    display: none;
+    margin-top: 24px;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .score-big {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 6px 0;
+  }
+
+  .grade-pill {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .actions, .hint-btn { display: none !important; }
+    .card { break-inside: avoid; box-shadow: none; border: 1px solid #999; }
+    header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="badge">Информатика • 11 класс • Республика Беларусь</div>
+    <h1>💻 Кибербезопасность и киберустойчивость</h1>
+    <p>Интерактивный рабочий лист с автоматической проверкой и расчётом отметки по 10-балльной шкале</p>
+  </header>
+
+  <div class="student-bar">
+    <div class="field">
+      <label for="studentName">Фамилия и имя учащегося</label>
+      <input type="text" id="studentName" placeholder="Например: Иванов Алексей">
+    </div>
+    <div class="field">
+      <label for="studentClass">Класс</label>
+      <input type="text" id="studentClass" value="11 «А»">
+    </div>
+    <div class="field">
+      <label for="workDate">Дата</label>
+      <input type="date" id="workDate">
+    </div>
+  </div>
+
+  <!-- БЛОК 1 -->
+  <section class="card" id="block1">
+    <div class="card-header">
+      <h2 class="card-title">🔍 Блок 1. Теоретический разбор: в чём разница?</h2>
+      <span class="points-badge">Макс. 3 балла</span>
+    </div>
+    <p style="margin-top:0; color:var(--muted); font-size:14.5px;">Выбери подходящие по смыслу термины из выпадающих списков.</p>
+
+    <div class="fill-sentence">
+      1. <strong>Кибербезопасность</strong> — это комплекс мер по
+      <select id="b1_q1" class="inline-select">
+        <option value="">— выбери слово —</option>
+        <option value="защите">защите</option>
+        <option value="копированию">копированию</option>
+        <option value="удалению">удалению</option>
+      </select>
+      систем, сетей и данных от цифровых атак (фокус на <em>предотвращении</em> угрозы).
+    </div>
+
+    <div class="fill-sentence">
+      2. <strong>Киберустойчивость</strong> — это способность системы
+      <select id="b1_q2" class="inline-select">
+        <option value="">— выбери слово —</option>
+        <option value="останавливать">останавливать</option>
+        <option value="продолжать">продолжать</option>
+        <option value="шифровать">шифровать</option>
+      </select>
+      работу и быстро
+      <select id="b1_q3" class="inline-select">
+        <option value="">— выбери слово —</option>
+        <option value="отключаться">отключаться</option>
+        <option value="восстанавливаться">восстанавливаться</option>
+        <option value="обновляться">обновляться</option>
+      </select>
+      даже в том случае, если кибератака уже произошла и защита была пробита (фокус на <em>выживании</em> системы).
+    </div>
+  </section>
+
+  <!-- БЛОК 2 -->
+  <section class="card" id="block2">
+    <div class="card-header">
+      <h2 class="card-title">⚖️ Блок 2. Сравнительный анализ мер</h2>
+      <span class="points-badge">Макс. 6 баллов</span>
+    </div>
+    <p style="margin-top:0; color:var(--muted); font-size:14.5px;">Определи, к какой категории относится каждое действие: превентивная защита или способность выжить после сбоя.</p>
+
+    <div class="sort-item">
+      <span>1. Регулярное создание резервных копий (бэкапов) по правилу «3-2-1».</span>
+      <select id="b2_1">
+        <option value="">— выбрать категорию —</option>
+        <option value="sec">🛡️ Кибербезопасность</option>
+        <option value="res">🔄 Киберустойчивость</option>
+      </select>
+    </div>
+
+    <div class="sort-item">
+      <span>2. Установка сложного пароля и двухфакторной аутентификации (2FA).</span>
+      <select id="b2_2">
+        <option value="">— выбрать категорию —</option>
+        <option value="sec">🛡️ Кибербезопасность</option>
+        <option value="res">🔄 Киберустойчивость</option>
+      </select>
+    </div>
+
+    <div class="sort-item">
+      <span>3. Наличие запасного сервера, который автоматически включается при падении основного.</span>
+      <select id="b2_3">
+        <option value="">— выбрать категорию —</option>
+        <option value="sec">🛡️ Кибербезопасность</option>
+        <option value="res">🔄 Киберустойчивость</option>
+      </select>
+    </div>
+
+    <div class="sort-item">
+      <span>4. Использование антивируса и межсетевого экрана (фаервола).</span>
+      <select id="b2_4">
+        <option value="">— выбрать категорию —</option>
+        <option value="sec">🛡️ Кибербезопасность</option>
+        <option value="res">🔄 Киберустойчивость</option>
+      </select>
+    </div>
+
+    <div class="sort-item">
+      <span>5. План аварийного восстановления работы предприятия (Disaster Recovery Plan).</span>
+      <select id="b2_5">
+        <option value="">— выбрать категорию —</option>
+        <option value="sec">🛡️ Кибербезопасность</option>
+        <option value="res">🔄 Киберустойчивость</option>
+      </select>
+    </div>
+
+    <div class="sort-item">
+      <span>6. Проверка доменного имени перед вводом логина и пароля.</span>
+      <select id="b2_6">
+        <option value="">— выбрать категорию —</option>
+        <option value="sec">🛡️ Кибербезопасность</option>
+        <option value="res">🔄 Киберустойчивость</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- БЛОК 3 -->
+  <section class="card" id="block3">
+    <div class="card-header">
+      <h2 class="card-title">🇧🇾 Блок 3. Кейс-практикум: «Цифровой щит в Байнете»</h2>
+      <span class="points-badge">Макс. 6 баллов</span>
+    </div>
+
+    <div class="case-box">
+      <h4>Ситуация 1. Подозрительное сообщение в мессенджере</h4>
+      <p>Тебе в Telegram пришло сообщение от «Белпочты» со ссылкой: <em>«Вам посылка, уточните адрес доставки: belpost-by-track[.]info»</em>.</p>
+      <div class="case-grid">
+        <div class="field">
+          <label>Тип кибератаки:</label>
+          <select id="b3_1a">
+            <option value="">— выбери ответ —</option>
+            <option value="ddos">DDoS-атака</option>
+            <option value="phishing">Фишинг (смишинг)</option>
+            <option value="bruteforce">Brute-force атака</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Главный признак обмана:</label>
+          <select id="b3_1b">
+            <option value="">— выбери ответ —</option>
+            <option value="domain">Поддельный домен (официальный — belpost.by)</option>
+            <option value="time">Сообщение пришло в выходной день</option>
+            <option value="emoji">В тексте нет смайликов</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-box">
+      <h4>Ситуация 2. Отказ в обслуживании интернет-магазина</h4>
+      <p>Сайт крупного белорусского магазина перестал открываться из-за миллионов одновременных запросов с заражённых устройств (ботнета).</p>
+      <div class="case-grid">
+        <div class="field">
+          <label>Название атаки:</label>
+          <select id="b3_2a">
+            <option value="">— выбери ответ —</option>
+            <option value="ransomware">Вирус-шифровальщик</option>
+            <option value="ddos">DDoS-атака</option>
+            <option value="mitm">Атака «человек посередине»</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Мера повышения киберустойчивости:</label>
+          <select id="b3_2b">
+            <option value="">— выбери ответ —</option>
+            <option value="cdn">Фильтрация трафика, CDN и резервные каналы</option>
+            <option value="pass">Смена пароля администратора</option>
+            <option value="format">Форматирование жёсткого диска</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-box" style="margin-bottom:0;">
+      <h4>Ситуация 3. Защита личных сведений в Республике Беларусь</h4>
+      <p>Неизвестный сайт при регистрации требует ввести идентификационный номер паспорта и сфотографировать банковскую карту с двух сторон.</p>
+      <div class="case-grid">
+        <div class="field">
+          <label>Закон РБ № 99-З от 07.05.2021:</label>
+          <select id="b3_3a">
+            <option value="">— выбери название закона —</option>
+            <option value="pd">«О защите персональных данных»</option>
+            <option value="ecp">«Об электронном документе и ЭЦП»</option>
+            <option value="smi">«О средствах массовой информации»</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Регулятор в Беларуси (аббревиатура):</label>
+          <select id="b3_3b">
+            <option value="">— выбери орган —</option>
+            <option value="nczpd">НЦЗПД (Нац. центр защиты персональных данных)</option>
+            <option value="nbrb">НБРБ (Национальный банк РБ)</option>
+            <option value="gpk">ГПК (Государственный пограничный комитет)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 4 -->
+  <section class="card" id="block4">
+    <div class="card-header">
+      <h2 class="card-title">🔐 Блок 4. Криптостойкость пароля (Расчётная задача)</h2>
+      <span class="points-badge">Макс. 3 балла</span>
+    </div>
+
+    <div class="math-box">
+      <strong>Условие:</strong> Программа перебора паролей (<em>Brute-force</em>) проверяет <strong>10<sup>9</sup> (1 миллиард)</strong> комбинаций в секунду. Ученик придумал пароль длиной <strong>8 символов</strong>, используя только <strong>строчные латинские буквы</strong> (мощность алфавита <strong>M = 26</strong>).
+    </div>
+
+    <div class="math-row">
+      <div class="field">
+        <label>1. Всего комбинаций N (в миллиардах, округли до целого):</label>
+        <input type="number" id="b4_n" placeholder="Например: 209">
+        <div class="feedback-text" id="fb_b4_n"></div>
+      </div>
+      <div class="field">
+        <label>2. Время полного перебора t (в секундах, округли до целого):</label>
+        <input type="number" id="b4_t" placeholder="Например: 209">
+        <div class="feedback-text" id="fb_b4_t"></div>
+      </div>
+    </div>
+
+    <div class="field" style="margin-bottom:12px;">
+      <label>3. Как максимально усилить пароль, НЕ увеличивая его длину (8 символов)?</label>
+      <select id="b4_conclusion">
+        <option value="">— выбери правильный вывод —</option>
+        <option value="alphabet">Добавить заглавные буквы, цифры и спецсимволы (увеличить мощность алфавита)</option>
+        <option value="word">Использовать своё имя и год рождения транслитом</option>
+        <option value="same">Использовать этот же пароль на всех сайтах, чтобы не забыть</option>
+      </select>
+    </div>
+
+    <button type="button" class="hint-btn" onclick="toggleHint()">💡 Показать формулу для расчёта</button>
+    <div class="hint-box" id="mathHint">
+      Количество комбинаций вычисляется по формуле <strong>N = M<sup>L</sup></strong>, где <strong>M = 26</strong> (алфавит), <strong>L = 8</strong> (длина пароля).<br>
+      26<sup>8</sup> = 208 827 064 576 комбинаций ≈ <strong>209 миллиардов</strong> (2,09 × 10<sup>11</sup>). Чтобы найти время в секундах, разделите N на скорость 10<sup>9</sup>.
+    </div>
+  </section>
+
+  <!-- БЛОК 5 -->
+  <section class="card" id="block5">
+    <div class="card-header">
+      <h2 class="card-title">✅ Блок 5. Чек-лист личной киберустойчивости</h2>
+      <span class="points-badge">Самооценка (2 балла)</span>
+    </div>
+    <p style="margin-top:0; color:var(--muted); font-size:14.5px;">Отметь привычки цифровой гигиены, которые ты уже применяешь в жизни:</p>
+
+    <div class="check-list">
+      <label><input type="checkbox" class="habit-cb"> У меня разные пароли для электронной почты, соцсетей и банковских приложений.</label>
+      <label><input type="checkbox" class="habit-cb"> На всех важных аккаунтах включена двухфакторная аутентификация (2FA).</label>
+      <label><input type="checkbox" class="habit-cb"> Важные фото и учебные файлы дублируются (например, в облаке и на флешке).</label>
+      <label><input type="checkbox" class="habit-cb"> Я регулярно устанавливаю обновления безопасности ОС и браузера.</label>
+    </div>
+
+    <div class="field" style="margin-top:14px;">
+      <label for="reflection">Итоговая рефлексия (1 предложение): главный вывод сегодняшнего урока</label>
+      <textarea id="reflection" placeholder="Напиши, что самое важное ты запомнил(а) или применишь сегодня..."></textarea>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button type="button" class="btn btn-primary" onclick="checkWorksheet()">✔️ Проверить работу и узнать отметку</button>
+    <button type="button" class="btn btn-print" onclick="window.print()">🖨️ Сохранить в PDF / Печать</button>
+    <button type="button" class="btn btn-secondary" onclick="resetWorksheet()">🔄 Сбросить</button>
+  </div>
+
+  <div class="result-panel" id="resultPanel">
+    <div id="resultStudent" style="font-weight:600; color:var(--muted);"></div>
+    <div class="score-big" id="scoreDisplay">0 / 20 баллов</div>
+    <div class="grade-pill" id="gradePill">Отметка: —</div>
+    <p id="resultComment" style="margin:8px 0 0; font-size:15px;"></p>
+  </div>
+</div>
+
+<script>
+  // Set today's date automatically
+  document.getElementById('workDate').valueAsDate = new Date();
+
+  function toggleHint() {
+    const hint = document.getElementById('mathHint');
+    hint.style.display = hint.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function markField(id, isCorrect) {
+    const el = document.getElementById(id);
+    el.classList.remove('correct', 'incorrect');
+    el.classList.add(isCorrect ? 'correct' : 'incorrect');
+    return isCorrect ? 1 : 0;
+  }
+
+  function checkWorksheet() {
+    let score = 0;
+    const maxScore = 20;
+
+    // Block 1 (3 pts)
+    score += markField('b1_q1', document.getElementById('b1_q1').value === 'защите');
+    score += markField('b1_q2', document.getElementById('b1_q2').value === 'продолжать');
+    score += markField('b1_q3', document.getElementById('b1_q3').value === 'восстанавливаться');
+
+    // Block 2 (6 pts)
+    score += markField('b2_1', document.getElementById('b2_1').value === 'res');
+    score += markField('b2_2', document.getElementById('b2_2').value === 'sec');
+    score += markField('b2_3', document.getElementById('b2_3').value === 'res');
+    score += markField('b2_4', document.getElementById('b2_4').value === 'sec');
+    score += markField('b2_5', document.getElementById('b2_5').value === 'res');
+    score += markField('b2_6', document.getElementById('b2_6').value === 'sec');
+
+    // Block 3 (6 pts)
+    score += markField('b3_1a', document.getElementById('b3_1a').value === 'phishing');
+    score += markField('b3_1b', document.getElementById('b3_1b').value === 'domain');
+    score += markField('b3_2a', document.getElementById('b3_2a').value === 'ddos');
+    score += markField('b3_2b', document.getElementById('b3_2b').value === 'cdn');
+    score += markField('b3_3a', document.getElementById('b3_3a').value === 'pd');
+    score += markField('b3_3b', document.getElementById('b3_3b').value === 'nczpd');
+
+    // Block 4 (3 pts) - allow slight rounding tolerance (208 to 210)
+    const valN = parseFloat(document.getElementById('b4_n').value);
+    const okN = !isNaN(valN) && valN >= 208 && valN <= 210;
+    score += markField('b4_n', okN);
+    const fbN = document.getElementById('fb_b4_n');
+    fbN.style.display = 'block';
+    fbN.style.color = okN ? '#15803d' : '#b91c1c';
+    fbN.textContent = okN ? 'Верно! 26⁸ ≈ 208,8 млрд комбинаций.' : 'Подсказка: 26⁸ = 208 827 064 576 ≈ 209 млрд.';
+
+    const valT = parseFloat(document.getElementById('b4_t').value);
+    const okT = !isNaN(valT) && valT >= 208 && valT <= 210;
+    score += markField('b4_t', okT);
+    const fbT = document.getElementById('fb_b4_t');
+    fbT.style.display = 'block';
+    fbT.style.color = okT ? '#15803d' : '#b91c1c';
+    fbT.textContent = okT ? 'Верно! Всего ~209 секунд (около 3,5 минут).' : 'Подсказка: 209 × 10⁹ / 10⁹ = 209 секунд.';
+
+    score += markField('b4_conclusion', document.getElementById('b4_conclusion').value === 'alphabet');
+
+    // Block 5 (2 pts for reflection completion)
+    const refl = document.getElementById('reflection').value.trim();
+    const reflOk = refl.length >= 10;
+    markField('reflection', reflOk);
+    if (reflOk) score += 2;
+
+    // 10-point Belarusian grading scale conversion
+    const pct = (score / maxScore) * 100;
+    let grade = 1;
+    if (pct >= 95) grade = 10;
+    else if (pct >= 85) grade = 9;
+    else if (pct >= 75) grade = 8;
+    else if (pct >= 65) grade = 7;
+    else if (pct >= 55) grade = 6;
+    else if (pct >= 45) grade = 5;
+    else if (pct >= 35) grade = 4;
+    else if (pct >= 20) grade = 3;
+    else if (pct >= 10) grade = 2;
+
+    const name = document.getElementById('studentName').value.trim() || 'Учащийся';
+    const cls = document.getElementById('studentClass').value.trim();
+
+    document.getElementById('resultStudent').textContent = `${name} (${cls})`;
+    document.getElementById('scoreDisplay').textContent = `${score} из ${maxScore} баллов (${Math.round(pct)}%)`;
+
+    const pill = document.getElementById('gradePill');
+    pill.textContent = `Рекомендуемая отметка: ${grade}`;
+    if (grade >= 8) {
+      pill.style.background = '#dcfce7';
+      pill.style.color = '#166534';
+    } else if (grade >= 5) {
+      pill.style.background = '#fef9c3';
+      pill.style.color = '#854d0e';
+    } else {
+      pill.style.background = '#fee2e2';
+      pill.style.color = '#991b1b';
+    }
+
+    const comments = {
+      10: 'Отличный результат! Вы уверенно различаете кибербезопасность и киберустойчивость и готовы к реальным угрозам.',
+      9: 'Очень высокий уровень! Практически все задания выполнены безошибочно.',
+      8: 'Хороший результат! Обратите внимание на поля, подсвеченные красным цветом.',
+      7: 'Неплохо, базовые принципы усвоены, но стоит повторить отдельные кейсы или расчёты.',
+      6: 'Удовлетворительный уровень. Проверьте ошибки в сравнении понятий и кейсах.'
+    };
+    document.getElementById('resultComment').textContent = comments[grade] || 'Рекомендуется повторно изучить инфографику и пройти рабочий лист ещё раз.';
+
+    const panel = document.getElementById('resultPanel');
+    panel.style.display = 'block';
+    panel.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function resetWorksheet() {
+    document.querySelectorAll('select').forEach(s => {
+      s.selectedIndex = 0;
+      s.classList.remove('correct', 'incorrect');
+    });
+    document.querySelectorAll('input[type="number"], textarea').forEach(el => {
+      el.value = '';
+      el.classList.remove('correct', 'incorrect');
+    });
+    document.querySelectorAll('.habit-cb').forEach(cb => cb.checked = false);
+    document.querySelectorAll('.feedback-text').forEach(fb => fb.style.display = 'none');
+    document.getElementById('resultPanel').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
